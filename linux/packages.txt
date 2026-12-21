@@ -1,0 +1,83 @@
+# linux/packages.txt — official-repo packages for the lean Sway laptop build.
+#
+# Target: EndeavourOS online install, "No Desktop" option, on a ThinkPad T14
+# Gen 4 (Intel). The installer already provides the base system: kernel,
+# NetworkManager, PipeWire, microcode, firmware, bootloader. This list is only
+# what goes on top.
+#
+# Rule: the host carries the desktop and what must touch hardware or host
+# secrets. CLI tooling (terraform, kubectl, helm, aws, ...) lives in devbox.
+#
+# One package per line; everything after '#' is a comment. Install with:
+#   grep -oE '^[^#[:space:]]+' linux/packages.txt | sudo pacman -S --needed -
+# No AUR packages. If one is ever needed, it goes in linux/aur.txt, not here.
+#
+# Names checked against archlinux.org on 2026-12-21.
+
+# --- Desktop: Sway -----------------------------------------------------------
+sway                    # tiling Wayland compositor
+swaybg                  # wallpaper
+swayidle                # idle timeout -> lock / screen off
+swaylock                # screen locker
+xorg-xwayland           # runs X11-only apps
+waybar                  # status bar
+fuzzel                  # app launcher
+mako                    # notifications
+kanshi                  # display profiles: dock / external monitor hotplug
+polkit-gnome            # auth prompts for GUI apps
+xdg-desktop-portal-wlr  # screen sharing (Meet, Zoom in browser)
+xdg-desktop-portal-gtk  # file-picker dialogs
+xdg-utils               # xdg-open: links and files open in the right app
+grim                    # screenshots
+slurp                   # region select for grim
+wl-clipboard            # wl-copy / wl-paste
+
+# --- Terminal and shell ------------------------------------------------------
+ghostty                 # terminal
+zsh
+starship                # prompt; same starship.toml as devbox
+fzf
+zoxide
+eza
+bat
+ripgrep
+
+# --- Fonts -------------------------------------------------------------------
+ttf-go-nerd             # GoMono Nerd Font (Ghostty)
+noto-fonts
+noto-fonts-emoji
+otf-font-awesome        # Waybar icons
+
+# --- T14 Gen 4 Intel hardware ------------------------------------------------
+intel-media-driver      # VA-API hardware video decode (battery)
+vulkan-intel            # Vulkan for Iris Xe
+sof-firmware            # audio DSP firmware
+power-profiles-daemon   # power profiles; do not also install TLP
+brightnessctl           # brightness keys
+bluez
+bluez-utils             # bluetoothctl
+blueman                 # Bluetooth GUI / tray
+network-manager-applet  # Wi-Fi in the tray (nmtui works without it)
+pavucontrol             # audio device switching
+fwupd                   # Lenovo BIOS/firmware updates via LVFS
+zram-generator          # compressed swap in RAM instead of a swap partition
+# fprintd               # only if the power-button fingerprint reader is fitted
+
+# --- devbox host requirements ------------------------------------------------
+docker                  # enable docker.socket only (starts on demand)
+docker-buildx           # builds devbox
+git
+openssh
+aws-vault               # temp AWS creds into devbox
+pass                    # aws-vault backend (no macOS Keychain on Linux)
+neovim                  # quick host edits; full setup lives in devbox
+
+# --- Apps --------------------------------------------------------------------
+firefox                 # browser
+bitwarden
+obsidian
+tailscale               # homelab access + split DNS
+drawio-desktop
+spotify-launcher        # fetches Spotify's official build
+rpi-imager              # Pi images and general ISO writing
+android-tools           # adb
