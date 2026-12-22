@@ -16,8 +16,6 @@ Configs are split into shared and OS-specific folders:
 | `linux/zshrc` | Linux | `~/.zshrc` |
 | `linux/ghostty/os.conf` | Linux | `~/.config/ghostty/os.conf` |
 | `linux/sway/config` | Linux | `~/.config/sway/config` |
-| `linux/kitty/` | Linux | `~/.config/kitty` |
-| `linux/wezterm.lua` | Linux | `~/.wezterm.lua` |
 
 The two shells differ on purpose: macOS uses **oh-my-zsh + spaceship**, Linux uses
 **zinit + oh-my-posh**. Neovim is shared across both.
