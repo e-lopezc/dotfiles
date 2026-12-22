@@ -83,8 +83,8 @@ and runs `install.sh`. Safe to rerun.
 
 _TODO (piece 2):_ Sway, Waybar, mako, fuzzel and kanshi configs. Sway starts
 from the console login (no display manager). Keybindings mirror AeroSpace on
-the Mac. Ghostty config splits into a shared base plus a Linux file with a
-`ctrl+s>` prefix, since `cmd` is Super on Linux and Super is the Sway mod key.
+the Mac. Ghostty config splits into a shared base plus a small file per OS.
+Tabs and splits come from tmux, with the same keys on both machines.
 
 ## 8. devbox on Linux
 

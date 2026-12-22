@@ -9,9 +9,13 @@ Configs are split into shared and OS-specific folders:
 | Path | Applies to | Symlinked to |
 |------|-----------|--------------|
 | `common/nvim/` | both | `~/.config/nvim` |
+| `common/ghostty/config` | both | `~/.config/ghostty/config` |
+| `common/tmux/tmux.conf` | both | `~/.tmux.conf` |
 | `macos/zshrc` | macOS | `~/.zshrc` |
-| `macos/ghostty/config` | macOS | `~/.config/ghostty/config` |
+| `macos/ghostty/os.conf` | macOS | `~/.config/ghostty/os.conf` |
 | `linux/zshrc` | Linux | `~/.zshrc` |
+| `linux/ghostty/os.conf` | Linux | `~/.config/ghostty/os.conf` |
+| `linux/sway/config` | Linux | `~/.config/sway/config` |
 | `linux/kitty/` | Linux | `~/.config/kitty` |
 | `linux/wezterm.lua` | Linux | `~/.wezterm.lua` |
 

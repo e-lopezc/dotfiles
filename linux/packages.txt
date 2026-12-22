@@ -34,6 +34,7 @@ wl-clipboard            # wl-copy / wl-paste
 
 # --- Terminal and shell ------------------------------------------------------
 ghostty                 # terminal
+tmux                    # tabs and splits; runs on the host, not in devbox
 zsh
 starship                # prompt; same starship.toml as devbox
 fzf
