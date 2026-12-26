@@ -70,14 +70,25 @@ wpctl status                        # PipeWire is running and sees the speakers
 
 ```sh
 git clone https://github.com/e-lopezc/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-grep -oE '^[^#[:space:]]+' linux/packages.txt | sudo pacman -S --needed -
+~/dotfiles/linux/bootstrap.sh
+sudo reboot
 ```
 
-_TODO (piece 3):_ `linux/bootstrap.sh` replaces the line above. It installs
-official packages, enables the services
-(`docker.socket`, `bluetooth`, `power-profiles-daemon`, `tailscaled`, zram)
-and runs `install.sh`. Safe to rerun.
+[`bootstrap.sh`](bootstrap.sh) upgrades the system, installs `packages.txt`,
+sets up zram swap (and turns zswap off), enables `docker.socket`, `bluetooth`,
+`power-profiles-daemon` and `tailscaled`, adds you to the `docker` group and
+runs `install.sh`. Run it as your normal user. It is safe to rerun.
+
+The reboot is required: the upgrade can replace the running kernel's modules,
+so services are enabled but not started. Then check:
+
+```sh
+swapon --show                                 # /dev/zram0, half of RAM
+cat /sys/module/zswap/parameters/enabled      # N
+docker version                                # client and server, without sudo
+systemctl is-active tailscaled power-profiles-daemon bluetooth   # active
+systemctl --failed                            # 0 loaded units
+```
 
 ## 7. Desktop
 
