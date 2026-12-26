@@ -43,6 +43,8 @@ case "$(uname -s)" in
         link "$DIR/linux/zshrc"       "$HOME/.zshrc"
         link "$DIR/linux/ghostty/os.conf" "$HOME/.config/ghostty/os.conf"
         link "$DIR/linux/sway/config" "$HOME/.config/sway/config"
+        link "$DIR/linux/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
+        link "$DIR/linux/waybar/style.css" "$HOME/.config/waybar/style.css"
         link "$DIR/common/starship.toml" "$HOME/.config/starship.toml"
         ;;
     *)

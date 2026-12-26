@@ -1,0 +1,47 @@
+/* Kanagawa Wave, matching Ghostty and the Sway background. */
+* {
+    font-family: "GoMono Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #1F1F28;
+    color: #DCD7BA;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #727169;
+    background: transparent;
+}
+
+#workspaces button:hover {
+    background: #2A2A37;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.visible { color: #DCD7BA; }
+
+#workspaces button.focused {
+    color: #7E9CD8;
+    background: #2A2A37;
+}
+
+#workspaces button.urgent { color: #E82424; }
+
+#mode {
+    padding: 0 10px;
+    color: #FF9E3B;
+}
+
+#wireplumber, #network, #battery, #tray { padding: 0 10px; }
+
+#wireplumber.muted, #network.disconnected { color: #727169; }
+
+#battery.charging { color: #98BB6C; }
+#battery.warning:not(.charging) { color: #FF9E3B; }
+#battery.critical:not(.charging) { color: #E82424; }

@@ -17,6 +17,7 @@ Configs are split into shared and OS-specific folders:
 | `linux/zshrc` | Linux | `~/.zshrc` |
 | `linux/ghostty/os.conf` | Linux | `~/.config/ghostty/os.conf` |
 | `linux/sway/config` | Linux | `~/.config/sway/config` |
+| `linux/waybar/` | Linux | `~/.config/waybar/` |
 
 The two shells differ on purpose: macOS uses **oh-my-zsh + spaceship**, Linux uses
 **zinit + Starship**. On Linux the login shell stays bash, and Ghostty and tmux
