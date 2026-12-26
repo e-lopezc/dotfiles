@@ -105,6 +105,9 @@ exec nm-applet --indicator
 exec blueman-applet
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
+# Opened by clicking the volume in Waybar
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 700 500
+
 bar {
     swaybar_command waybar
 }

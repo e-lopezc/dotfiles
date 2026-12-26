@@ -1,0 +1,20 @@
+# mako: notifications. D-Bus starts it on the first notification.
+font=GoMono Nerd Font 11
+anchor=top-right
+width=360
+margin=10
+padding=12
+border-size=2
+border-radius=0
+background-color=#1F1F28
+text-color=#DCD7BA
+border-color=#7E9CD8
+default-timeout=6000
+
+[urgency=low]
+border-color=#727169
+
+# Critical ones stay until dismissed.
+[urgency=critical]
+border-color=#E82424
+default-timeout=0

@@ -14,7 +14,7 @@ window#waybar {
 
 #workspaces button {
     padding: 0 10px;
-    color: #727169;
+    color: #DCD7BA;
     background: transparent;
 }
 
@@ -24,7 +24,8 @@ window#waybar {
     text-shadow: none;
 }
 
-#workspaces button.visible { color: #DCD7BA; }
+/* Empty workspaces are dimmed. */
+#workspaces button.persistent { color: #54546D; }
 
 #workspaces button.focused {
     color: #7E9CD8;

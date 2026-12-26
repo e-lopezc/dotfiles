@@ -11,7 +11,9 @@
     "modules-right": ["wireplumber", "network", "battery", "tray"],
 
     "sway/workspaces": {
-        "disable-scroll": true
+        "disable-scroll": true,
+        // Always show the six workspaces that have keybindings.
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [], "6": [] }
     },
 
     "clock": {
