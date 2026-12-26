@@ -43,6 +43,7 @@ case "$(uname -s)" in
         link "$DIR/linux/zshrc"       "$HOME/.zshrc"
         link "$DIR/linux/ghostty/os.conf" "$HOME/.config/ghostty/os.conf"
         link "$DIR/linux/sway/config" "$HOME/.config/sway/config"
+        link "$DIR/common/starship.toml" "$HOME/.config/starship.toml"
         ;;
     *)
         echo "unsupported OS: $(uname -s)" >&2

@@ -11,6 +11,7 @@ Configs are split into shared and OS-specific folders:
 | `common/nvim/` | both | `~/.config/nvim` |
 | `common/ghostty/config` | both | `~/.config/ghostty/config` |
 | `common/tmux/tmux.conf` | both | `~/.tmux.conf` |
+| `common/starship.toml` | Linux, devbox | `~/.config/starship.toml` |
 | `macos/zshrc` | macOS | `~/.zshrc` |
 | `macos/ghostty/os.conf` | macOS | `~/.config/ghostty/os.conf` |
 | `linux/zshrc` | Linux | `~/.zshrc` |
@@ -18,7 +19,8 @@ Configs are split into shared and OS-specific folders:
 | `linux/sway/config` | Linux | `~/.config/sway/config` |
 
 The two shells differ on purpose: macOS uses **oh-my-zsh + spaceship**, Linux uses
-**zinit + oh-my-posh**. Neovim is shared across both.
+**zinit + Starship**. On Linux the login shell stays bash, and Ghostty and tmux
+open zsh. Neovim is shared across both.
 
 ## Install
 

@@ -1,12 +1,12 @@
-# devbox starship prompt — DevOps/SRE oriented.
-# Shows directory, git, and context that matters in this box: the active
-# kubernetes context/namespace, AWS profile/region, and terraform workspace.
+# Starship prompt shared by the Linux host and devbox — DevOps/SRE oriented.
+# Shows directory, git, and the context that matters: the active kubernetes
+# context/namespace, AWS profile/region, and terraform workspace.
 
 add_newline = true
 command_timeout = 1000
 
 format = """
-[devbox](bold blue) \
+${env_var.DEVBOX_LABEL}\
 $directory\
 $git_branch\
 $git_status\
@@ -17,6 +17,11 @@ $python\
 $cmd_duration\
 $line_break\
 $character"""
+
+# Set only in devbox/bashrc, so the host prompt never claims to be the container.
+[env_var.DEVBOX_LABEL]
+format = "[$env_value]($style) "
+style = "bold blue"
 
 [directory]
 truncation_length = 3

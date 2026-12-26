@@ -10,8 +10,12 @@ fi
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-# to customize prompt 
-eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/zen.toml)"
+# User-level commands: devbox, Claude Code
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# Prompt: ~/.config/starship.toml, shared with devbox
+eval "$(starship init zsh)"
 
 # Add in zsh plugins
 zinit light zsh-users/zsh-syntax-highlighting
@@ -65,15 +69,8 @@ alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time
 alias cat='bat'
 alias vim='nvim'
 alias cc='clear'
-alias code='flatpak run com.visualstudio.code'
 
 # Shell integrations
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
 
-export PYENV_ROOT="$HOME/.pyenv"
-command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
-
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
