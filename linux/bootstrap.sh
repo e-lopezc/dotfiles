@@ -67,6 +67,26 @@ else
     echo "added:  $ME to the docker group"
 fi
 
+step "Keyring unlock at login"
+# The login password also unlocks gnome-keyring, where apps keep their secrets.
+# "optional" means a keyring failure can never block a login.
+pam=/etc/pam.d/login
+new="$(mktemp)"
+cat "$pam" >"$new"
+grep -qE '^auth[[:space:]].*pam_gnome_keyring\.so' "$new" ||
+    echo 'auth       optional     pam_gnome_keyring.so' >>"$new"
+grep -qE '^session[[:space:]].*pam_gnome_keyring\.so' "$new" ||
+    echo 'session    optional     pam_gnome_keyring.so auto_start' >>"$new"
+if cmp -s "$new" "$pam"; then
+    echo "ok:     $pam"
+else
+    # The backup sits outside /etc/pam.d, where every file is a PAM service.
+    sudo cp -p "$pam" /etc/pam-login.bak
+    sudo install -m644 "$new" "$pam"
+    echo "wrote:  $pam (previous version in /etc/pam-login.bak)"
+fi
+rm -f "$new"
+
 step "Config links"
 sh "$REPO/install.sh"
 
