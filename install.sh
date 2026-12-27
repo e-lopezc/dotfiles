@@ -47,6 +47,7 @@ case "$(uname -s)" in
         link "$DIR/linux/waybar/style.css" "$HOME/.config/waybar/style.css"
         link "$DIR/linux/fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
         link "$DIR/linux/mako/config" "$HOME/.config/mako/config"
+        link "$DIR/linux/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
         link "$DIR/common/starship.toml" "$HOME/.config/starship.toml"
         ;;
     *)

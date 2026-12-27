@@ -20,6 +20,7 @@ Configs are split into shared and OS-specific folders:
 | `linux/waybar/` | Linux | `~/.config/waybar/` |
 | `linux/fuzzel/fuzzel.ini` | Linux | `~/.config/fuzzel/fuzzel.ini` |
 | `linux/mako/config` | Linux | `~/.config/mako/config` |
+| `linux/gtk-3.0/settings.ini` | Linux | `~/.config/gtk-3.0/settings.ini` |
 
 The two shells differ on purpose: macOS uses **oh-my-zsh + spaceship**, Linux uses
 **zinit + Starship**. On Linux the login shell stays bash, and Ghostty and tmux

@@ -95,6 +95,9 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym Print exec grim -g "$(slurp)" - | wl-copy
 
 # --- Autostart ---------------------------------------------------------------
+# Ask GTK apps and the browser for their dark theme.
+exec_always gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+
 # mako is absent on purpose: D-Bus starts it on the first notification.
 exec swayidle -w \
     timeout 300 '$lock' \
