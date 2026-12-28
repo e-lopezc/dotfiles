@@ -181,12 +181,14 @@ Nothing here is scripted, because every step involves a secret or a login.
 1. **Bitwarden:** sign in first; the other logins come from it.
 2. **Firefox:** sign in to sync.
 3. **Git identity:** `git config --global user.name` and `user.email`.
-4. **GitHub SSH key:** make a new key for this laptop instead of copying one,
-   so a lost laptop means revoking one key.
+4. **GitHub:** make a new SSH key for this laptop instead of copying one, so a
+   lost laptop means revoking one key and one `gh` login. `gh` offers to upload
+   the key while it signs in through the browser.
 
    ```sh
    ssh-keygen -t ed25519                # set a passphrase
-   wl-copy < ~/.ssh/id_ed25519.pub      # paste into GitHub > Settings > SSH keys
+   gh auth login --git-protocol ssh --web
+   gh auth status                       # signed in; token stored in the keyring, not a file
    ssh -T git@github.com                # greets you by username
    git -C ~/dotfiles remote set-url origin git@github.com:e-lopezc/dotfiles.git
    ```

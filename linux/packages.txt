@@ -69,6 +69,7 @@ zram-generator          # compressed swap in RAM instead of a swap partition
 docker                  # enable docker.socket only (starts on demand)
 docker-buildx           # builds devbox
 git
+github-cli              # gh: PRs and SSH key upload; keeps its token in the keyring
 openssh
 aws-vault               # temp AWS creds into devbox
 pass                    # aws-vault backend (no macOS Keychain on Linux)
@@ -82,4 +83,3 @@ tailscale               # homelab access + split DNS
 drawio-desktop
 spotify-launcher        # fetches Spotify's official build
 rpi-imager              # Pi images and general ISO writing
-android-tools           # adb
