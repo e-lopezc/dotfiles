@@ -101,7 +101,7 @@ Make LTS the default kernel:
 ```sh
 sudo sed -i '/^default/d' /efi/loader/loader.conf
 echo 'default *-lts.conf' | sudo tee -a /efi/loader/loader.conf
-bootctl list                        # an entry ending in -lts.conf is marked (default)
+sudo bootctl list                   # an entry ending in -lts.conf is marked (default)
 ```
 
 Pressing `d` in the boot menu stores a different default that overrides this
