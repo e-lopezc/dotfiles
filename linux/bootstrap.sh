@@ -87,6 +87,24 @@ else
 fi
 rm -f "$new"
 
+step "Sway starts at login"
+# Only on the first console: tty2 (Ctrl+Alt+F2) and SSH still give a plain
+# shell, so a broken Sway config cannot lock you out. "exec" replaces the login
+# shell, so if Sway exits or crashes you are logged out, not left at a prompt.
+profile="$HOME/.bash_profile"
+if grep -qF 'exec sway' "$profile" 2>/dev/null; then
+    echo "ok:     $profile"
+else
+    cat >>"$profile" <<'EOF'
+
+# Start Sway when logging in on the first console (added by linux/bootstrap.sh)
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ "${XDG_VTNR:-0}" -eq 1 ]; then
+    exec sway
+fi
+EOF
+    echo "wrote:  $profile"
+fi
+
 step "Config links"
 sh "$REPO/install.sh"
 

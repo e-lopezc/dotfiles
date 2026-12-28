@@ -118,8 +118,8 @@ sudo reboot
 [`bootstrap.sh`](bootstrap.sh) upgrades the system, installs `packages.txt`,
 sets up zram swap (and turns zswap off), enables `docker.socket`, `bluetooth`,
 `power-profiles-daemon` and `tailscaled`, adds you to the `docker` group,
-unlocks the keyring at login and runs `install.sh`. Run it as your normal user.
-It is safe to rerun.
+unlocks the keyring at login, starts Sway at login and runs `install.sh`. Run it
+as your normal user. It is safe to rerun.
 
 Membership of the `docker` group is equivalent to root on this machine.
 
@@ -137,11 +137,9 @@ systemctl --failed                            # 0 loaded units
 
 ## 7. Desktop
 
-There is no display manager. Log in at the console and run:
-
-```sh
-sway
-```
+There is no display manager. Log in at the console (tty1) and Sway starts by
+itself; exiting Sway logs you out. If Sway fails to start, press Ctrl+Alt+F2 and
+log in there for a plain shell.
 
 The configs are already linked. Super takes the place of Option on the Mac:
 
