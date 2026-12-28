@@ -3,7 +3,7 @@
 # the image build context.
 *
 !common/nvim/
+!common/starship.toml
 !devbox/bashrc
-!devbox/starship.toml
 !devbox/bake.lua
 !devbox/mise.toml

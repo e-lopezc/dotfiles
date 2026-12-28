@@ -82,4 +82,5 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash --cmd cd)"
 
 # --- starship prompt ---------------------------------------------------------
 export STARSHIP_CONFIG="$HOME/.config/starship.toml"
+export DEVBOX_LABEL="devbox"   # shown at the start of the prompt
 command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"

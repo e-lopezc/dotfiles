@@ -1,0 +1,19 @@
+# Ghostty: settings shared by macOS and Linux.
+# Tabs and splits belong to tmux (common/tmux/tmux.conf).
+
+font-family = GoMono Nerd Font
+font-size = 16
+theme = Kanagawa Wave
+adjust-cell-height = 35%
+
+cursor-style = bar
+shell-integration-features = no-cursor,sudo,no-title
+
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 2
+copy-on-select = clipboard
+window-padding-balance = true
+
+# Per-OS settings, linked by install.sh. Ghostty loads this file last wherever
+# the line sits, so os.conf overrides anything above.
+config-file = ?os.conf

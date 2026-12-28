@@ -1,0 +1,52 @@
+// Waybar: workspaces | clock | volume, network, battery, tray.
+// Started by the bar block in linux/sway/config. Icons need a Nerd Font.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": ["clock"],
+    "modules-right": ["wireplumber", "network", "battery", "tray"],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        // Always show the six workspaces that have keybindings.
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [], "6": [] }
+    },
+
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+
+    "wireplumber": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "\uf026 muted",
+        "format-icons": ["\uf027", "\uf028"],
+        "on-click": "pavucontrol"
+    },
+
+    // No IP address in the bar: it would leak in screen shares.
+    "network": {
+        "format-wifi": "\uf1eb {essid}",
+        "format-ethernet": "\uf1e6 wired",
+        "format-disconnected": "\uf127 offline",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "tooltip-format-wifi": "{ifname}: {ipaddr}, signal {signalStrength}%"
+    },
+
+    // Hidden when there is no battery (the rehearsal VM).
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}

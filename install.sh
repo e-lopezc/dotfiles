@@ -29,18 +29,26 @@ link() {
 
 # --- shared (all machines) ---
 link "$DIR/common/nvim"      "$HOME/.config/nvim"
+link "$DIR/common/ghostty/config" "$HOME/.config/ghostty/config"
+link "$DIR/common/tmux/tmux.conf" "$HOME/.tmux.conf"
 link "$DIR/devbox/bin/devbox" "$HOME/.local/bin/devbox"
 
 # --- OS-specific ---
 case "$(uname -s)" in
     Darwin)
         link "$DIR/macos/zshrc"          "$HOME/.zshrc"
-        link "$DIR/macos/ghostty/config" "$HOME/.config/ghostty/config"
+        link "$DIR/macos/ghostty/os.conf" "$HOME/.config/ghostty/os.conf"
         ;;
     Linux)
         link "$DIR/linux/zshrc"       "$HOME/.zshrc"
-        link "$DIR/linux/kitty"       "$HOME/.config/kitty"
-        link "$DIR/linux/wezterm.lua" "$HOME/.wezterm.lua"
+        link "$DIR/linux/ghostty/os.conf" "$HOME/.config/ghostty/os.conf"
+        link "$DIR/linux/sway/config" "$HOME/.config/sway/config"
+        link "$DIR/linux/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
+        link "$DIR/linux/waybar/style.css" "$HOME/.config/waybar/style.css"
+        link "$DIR/linux/fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
+        link "$DIR/linux/mako/config" "$HOME/.config/mako/config"
+        link "$DIR/linux/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+        link "$DIR/common/starship.toml" "$HOME/.config/starship.toml"
         ;;
     *)
         echo "unsupported OS: $(uname -s)" >&2

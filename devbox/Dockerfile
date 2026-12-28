@@ -96,7 +96,7 @@ RUN set -eux; \
 
 # --- baked shell config ------------------------------------------------------
 COPY devbox/bashrc /home/dev/.bashrc
-COPY devbox/starship.toml /home/dev/.config/starship.toml
+COPY common/starship.toml /home/dev/.config/starship.toml
 
 # --- baked Neovim config (copied from this checkout, not cloned) --------------
 COPY --chown=${USER_UID}:${USER_GID} common/nvim /home/dev/.config/nvim
