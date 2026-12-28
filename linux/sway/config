@@ -10,7 +10,12 @@ set $lock swaylock -f -c 1F1F28
 output * bg #1F1F28 solid_color
 default_border pixel 2
 default_floating_border pixel 2
-smart_borders on
+# Always draw the border, even around a lone window: terminals share the desktop's
+# background colour. Blue = focused, grey = not. (border, bg, text, indicator, child)
+smart_borders off
+client.focused          #7E9CD8 #2A2A37 #DCD7BA #7E9CD8 #7E9CD8
+client.focused_inactive #54546D #1F1F28 #DCD7BA #54546D #54546D
+client.unfocused        #54546D #1F1F28 #727169 #54546D #54546D
 gaps inner 0
 gaps outer 0
 

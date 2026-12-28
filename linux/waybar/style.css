@@ -1,4 +1,5 @@
-/* Kanagawa Wave, matching Ghostty and the Sway background. */
+/* Kanagawa Wave. The bar is a shade darker than the desktop and terminals, with
+   a thin line under it, so it stands out from both. */
 * {
     font-family: "GoMono Nerd Font", monospace;
     font-size: 13px;
@@ -8,7 +9,8 @@
 }
 
 window#waybar {
-    background: #1F1F28;
+    background: #16161D;
+    border-bottom: 1px solid #54546D;
     color: #DCD7BA;
 }
 
