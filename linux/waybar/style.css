@@ -41,7 +41,7 @@ window#waybar {
     color: #FF9E3B;
 }
 
-#wireplumber, #network, #battery, #tray { padding: 0 10px; }
+#wireplumber, #network, #power-profiles-daemon, #battery, #tray { padding: 0 10px; }
 
 #wireplumber.muted, #network.disconnected { color: #727169; }
 

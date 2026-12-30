@@ -8,7 +8,7 @@
 
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["clock"],
-    "modules-right": ["wireplumber", "network", "battery", "tray"],
+    "modules-right": ["wireplumber", "network", "power-profiles-daemon", "battery", "tray"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -35,6 +35,18 @@
         "format-disconnected": "\uf127 offline",
         "tooltip-format": "{ifname}: {ipaddr}",
         "tooltip-format-wifi": "{ifname}: {ipaddr}, signal {signalStrength}%"
+    },
+
+    // Click to switch to the next profile.
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "format-icons": {
+            "default": "\uf24e",
+            "performance": "\uf0e4",
+            "balanced": "\uf24e",
+            "power-saver": "\uf06c"
+        }
     },
 
     // Hidden when there is no battery (the rehearsal VM).
